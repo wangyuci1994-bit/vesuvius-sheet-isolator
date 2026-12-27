@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-sheet-isolator"
+version = "0.1.0"
+description = "Spatially regularized 3D papyrus sheet isolation for Vesuvius Challenge CT surface volumes (pure CPU)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Yuci Wang"}]
+requires-python = ">=3.10"
+keywords = ["vesuvius-challenge", "herculaneum", "ct-imaging", "surface-volume", "papyrus", "viterbi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "tifffile>=2023.7",
+    "zarr>=2.16",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib>=3.7",
+    "pytest>=7.4",
+]
+
+[project.scripts]
+vesuvius-sheet-isolator = "vesuvius_sheet_isolator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
